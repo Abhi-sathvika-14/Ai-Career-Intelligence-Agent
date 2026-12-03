@@ -1,0 +1,12 @@
+langgraph
+langchain
+langchain-core
+langchain-community
+python-dotenv
+pydantic
+langchain-openai
+sentence-transformers>=5.1.0,<6.0.0
+mcp==2.3.0
+fastapi==0.165.0
+uvicorn==0.55.0
+pytest==9.2.0

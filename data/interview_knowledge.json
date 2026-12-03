@@ -1,0 +1,62 @@
+[
+  {
+    "topic": "Python",
+    "category": "Programming",
+    "content": "Python interview fundamentals include data types, control flow, functions, exceptions, comprehensions, decorators, generators, and memory behavior.",
+    "keywords": ["python", "functions", "generators", "decorators", "exceptions", "comprehensions"]
+  },
+  {
+    "topic": "Object-Oriented Programming",
+    "category": "Computer Science",
+    "content": "Object-oriented programming covers encapsulation, inheritance, polymorphism, abstraction, classes, interfaces, and common design principles.",
+    "keywords": ["oop", "object-oriented", "inheritance", "polymorphism", "encapsulation", "classes"]
+  },
+  {
+    "topic": "Django",
+    "category": "Web Framework",
+    "content": "Django interview topics include MVT architecture, models, migrations, ORM queries, views, templates, middleware, authentication, and REST integration.",
+    "keywords": ["django", "orm", "migrations", "middleware", "views", "models", "templates"]
+  },
+  {
+    "topic": "SQL",
+    "category": "Databases",
+    "content": "SQL preparation includes joins, indexes, transactions, constraints, normalization, aggregations, subqueries, and query optimization.",
+    "keywords": ["sql", "joins", "indexes", "transactions", "normalization", "queries", "subqueries"]
+  },
+  {
+    "topic": "REST APIs",
+    "category": "Web Development",
+    "content": "REST API topics include HTTP methods, status codes, resource design, authentication, pagination, validation, versioning, and idempotency.",
+    "keywords": ["rest", "api", "http", "status codes", "authentication", "pagination", "idempotency"]
+  },
+  {
+    "topic": "Git",
+    "category": "Developer Tools",
+    "content": "Git interview topics include commits, branches, merges, rebasing, conflict resolution, pull requests, tags, and collaboration workflows.",
+    "keywords": ["git", "branch", "merge", "rebase", "conflict", "commit", "pull request"]
+  },
+  {
+    "topic": "Data Structures",
+    "category": "Computer Science",
+    "content": "Data structure topics include arrays, linked lists, stacks, queues, trees, graphs, hash tables, heaps, and time complexity.",
+    "keywords": ["data structures", "arrays", "linked lists", "trees", "graphs", "hash table", "heap", "complexity"]
+  },
+  {
+    "topic": "Machine Learning",
+    "category": "Artificial Intelligence",
+    "content": "Machine learning basics include supervised and unsupervised learning, training, validation, metrics, overfitting, regularization, and feature engineering.",
+    "keywords": ["machine learning", "training", "validation", "overfitting", "features", "classification", "regression"]
+  },
+  {
+    "topic": "Generative AI",
+    "category": "Artificial Intelligence",
+    "content": "Generative AI topics include language models, prompts, embeddings, retrieval, tokens, hallucinations, evaluation, and responsible use.",
+    "keywords": ["generative ai", "llm", "prompt", "embedding", "retrieval", "rag", "hallucination"]
+  },
+  {
+    "topic": "FastAPI",
+    "category": "Web Framework",
+    "content": "FastAPI interview topics include Pydantic models, path and query parameters, dependency injection, async endpoints, validation, and OpenAPI documentation.",
+    "keywords": ["fastapi", "pydantic", "async", "dependency injection", "openapi", "api"]
+  }
+]

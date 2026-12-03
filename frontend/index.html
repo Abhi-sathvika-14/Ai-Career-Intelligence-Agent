@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="A workspace for resume analysis, job matching, skill gaps, and interview preparation."
+    >
+    <title>AI Career Intelligence &amp; Job Matching Agent</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-content">
+        <a class="brand" href="#" aria-label="Career Intelligence home">
+          <span class="brand-mark" aria-hidden="true">CI</span>
+          <span class="brand-name">Career Intelligence</span>
+        </a>
+        <span class="preview-label">
+          <span class="status-dot" aria-hidden="true"></span>
+          Local workflow
+        </span>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">Career workspace</p>
+        <h1 id="page-title">AI Career Intelligence &amp; Job Matching Agent</h1>
+        <p class="intro-copy">
+          Analyze your resume, match it against a job, identify skill gaps, and
+          prepare for interviews.
+        </p>
+      </section>
+
+      <section class="input-panel panel" aria-labelledby="input-heading">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Start an analysis</p>
+            <h2 id="input-heading">Add your career details</h2>
+          </div>
+          <span class="step-indicator">01 <span> / 01</span></span>
+        </div>
+
+        <form id="analysis-form" aria-busy="false" novalidate>
+          <div class="input-grid">
+            <div class="field">
+              <div class="field-heading">
+                <div class="field-title-group">
+                  <span class="field-stage">Resume Analysis</span>
+                  <label for="resume-text">Resume</label>
+                </div>
+                <span class="field-index">01</span>
+              </div>
+              <textarea
+                id="resume-text"
+                name="resume_text"
+                rows="12"
+                placeholder="Paste your resume here..."
+                aria-describedby="resume-hint resume-counter"
+                required
+              ></textarea>
+              <div class="field-meta">
+                <p class="field-hint" id="resume-hint">
+                  Paste your resume text below. Include your education, skills,
+                  projects, certifications, and experience.
+                </p>
+                <p
+                  class="character-counter"
+                  id="resume-counter"
+                  data-limit="10000"
+                  aria-live="polite"
+                >
+                  0 / 10,000 characters
+                </p>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-heading">
+                <div class="field-title-group">
+                  <span class="field-stage">Job Analysis</span>
+                  <label for="job-description">Job Description</label>
+                </div>
+                <span class="field-index">02</span>
+              </div>
+              <textarea
+                id="job-description"
+                name="job_description"
+                rows="12"
+                placeholder="Paste the job description here..."
+                aria-describedby="job-hint job-counter"
+                required
+              ></textarea>
+              <div class="field-meta">
+                <p class="field-hint" id="job-hint">
+                  Paste the complete job description including required skills,
+                  responsibilities, qualifications, and technologies.
+                </p>
+                <p
+                  class="character-counter"
+                  id="job-counter"
+                  data-limit="8000"
+                  aria-live="polite"
+                >
+                  0 / 8,000 characters
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-footer">
+            <p class="privacy-note">
+              Your resume and job description are sent to the local FastAPI workflow.
+            </p>
+            <div class="form-actions">
+              <button class="secondary-button" id="clear-button" type="button">
+                Clear
+              </button>
+              <button class="primary-button" type="submit">
+                <span>Analyze Career Match</span>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 20 20"
+                  width="18"
+                  height="18"
+                  fill="none"
+                >
+                  <path
+                    d="M4.25 10h11.5m-4.75-4.75L15.75 10 11 14.75"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <div class="error-message" id="error-message" role="alert" hidden></div>
+      </section>
+
+      <div class="loading-state" id="loading-state" role="status" hidden>
+        <span class="loading-indicator" aria-hidden="true"></span>
+        <span>Analyzing your resume against the job description...</span>
+      </div>
+
+      <section
+        class="results-section"
+        id="results-section"
+        aria-labelledby="results-heading"
+        hidden
+      >
+        <div class="results-heading">
+          <div>
+            <p class="eyebrow">Match Analysis</p>
+            <h2 id="results-heading">Career analysis dashboard</h2>
+          </div>
+          <p class="results-note">
+            End-to-end results from the career workflow.
+          </p>
+        </div>
+
+        <div class="results-grid">
+          <article class="result-card score-card">
+            <p class="result-label">Overall Match Score</p>
+            <p class="score-placeholder" id="overall-match-score" aria-live="polite">--</p>
+            <div
+              class="score-meter"
+              id="overall-match-meter"
+              role="progressbar"
+              aria-label="Overall match score"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+              aria-valuetext="Score unavailable"
+            >
+              <span class="score-meter-fill" id="overall-match-meter-fill"></span>
+            </div>
+            <p class="empty-state" id="overall-match-score-empty">No score provided by the workflow.</p>
+          </article>
+
+          <div class="dashboard-section-title result-card--full">
+            <p class="eyebrow">Profile overview</p>
+            <h3>Candidate &amp; Job Summary</h3>
+          </div>
+
+          <article class="result-card profile-card">
+            <h3>Candidate Summary</h3>
+            <div class="profile-summary" id="candidate-summary"></div>
+          </article>
+
+          <article class="result-card profile-card">
+            <h3>Job Summary</h3>
+            <div class="profile-summary" id="job-summary"></div>
+          </article>
+
+          <div class="dashboard-section-title result-card--full">
+            <p class="eyebrow">Role alignment</p>
+            <h3>Match Summary</h3>
+          </div>
+
+          <article class="result-card">
+            <h3>Matching Skills</h3>
+            <div class="result-content" id="matching-skills"></div>
+          </article>
+
+          <article class="result-card">
+            <h3>Missing Skills</h3>
+            <div class="result-content" id="missing-skills"></div>
+          </article>
+
+          <article class="result-card">
+            <h3>Matching Technologies</h3>
+            <div class="result-content" id="matching-technologies"></div>
+          </article>
+
+          <article class="result-card">
+            <h3>Missing Technologies</h3>
+            <div class="result-content" id="missing-technologies"></div>
+          </article>
+
+          <article class="result-card">
+            <h3>Matching Keywords</h3>
+            <div class="result-content" id="matching-keywords"></div>
+          </article>
+
+          <div class="dashboard-section-title result-card--full">
+            <p class="eyebrow">Candidate assessment</p>
+            <h3>Strengths &amp; Areas to Improve</h3>
+          </div>
+          <article class="result-card">
+            <h3>Strengths</h3>
+            <div class="result-content" id="career-strengths"></div>
+          </article>
+          <article class="result-card">
+            <h3>Areas to Improve</h3>
+            <div class="result-content" id="career-weaknesses"></div>
+          </article>
+
+          <div class="dashboard-section-title result-card--full">
+            <p class="eyebrow">Development plan</p>
+            <h3>Skill Gap Analysis</h3>
+          </div>
+          <article class="result-card result-card--wide">
+            <h3>Skill Gap</h3>
+            <div class="score-summary">
+              <span>Overall skill-gap score</span>
+              <strong id="skill-gap-score" hidden></strong>
+              <span class="empty-state" id="skill-gap-score-empty">No score provided by the workflow.</span>
+            </div>
+            <p class="score-explanation">A lower score indicates a smaller skill gap; a higher score indicates more missing requirements.</p>
+            <div
+              class="score-meter skill-gap-meter"
+              id="skill-gap-meter"
+              role="progressbar"
+              aria-label="Skill-gap score"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+              aria-valuetext="Score unavailable"
+            >
+              <span class="score-meter-fill skill-gap-meter-fill" id="skill-gap-meter-fill"></span>
+            </div>
+            <div class="skill-gap-grid">
+              <section class="result-subsection">
+                <h4>Missing required skills</h4>
+                <div class="result-content" id="missing-required-skills"></div>
+              </section>
+              <section class="result-subsection">
+                <h4>Missing preferred skills</h4>
+                <div class="result-content" id="missing-preferred-skills"></div>
+              </section>
+              <section class="result-subsection">
+                <h4>Missing technologies</h4>
+                <div class="result-content" id="skill-gap-missing-technologies"></div>
+              </section>
+              <section class="result-subsection">
+                <h4>Skill priorities</h4>
+                <div class="result-content" id="skill-priorities"></div>
+              </section>
+              <section class="result-subsection learning-recommendation-section">
+                <h4>Learning Recommendations</h4>
+                <div class="result-content" id="learning-recommendations"></div>
+              </section>
+            </div>
+          </article>
+
+          <div class="dashboard-section-title result-card--full">
+            <p class="eyebrow">Career development</p>
+            <h3>Career Context</h3>
+          </div>
+
+          <article class="result-card result-card--wide career-summary-card">
+            <h3>Career Analysis</h3>
+            <div class="profile-summary" id="career-summary"></div>
+          </article>
+
+          <article class="result-card result-card--wide">
+            <h3>Interview Preparation</h3>
+            <div class="interview-grid">
+              <section class="result-subsection">
+                <h4>Technical Questions</h4>
+                <div class="result-content" id="technical-questions"></div>
+              </section>
+              <section class="result-subsection">
+                <h4>HR Questions</h4>
+                <div class="result-content" id="hr-questions"></div>
+              </section>
+              <section class="result-subsection">
+                <h4>Project Questions</h4>
+                <div class="result-content" id="project-questions"></div>
+              </section>
+              <section class="result-subsection">
+                <h4>Skill Gap Questions</h4>
+                <p class="question-context">Targeted preparation for identified skill gaps.</p>
+                <div class="result-content" id="skill-gap-questions"></div>
+              </section>
+              <section class="result-subsection">
+                <h4>Preparation Topics</h4>
+                <div class="result-content" id="preparation-topics"></div>
+              </section>
+              <section class="result-subsection">
+                <h4>Recommended Focus Areas</h4>
+                <div class="result-content" id="recommended-focus-areas"></div>
+              </section>
+            </div>
+          </article>
+
+          <div class="dashboard-section-title result-card--full">
+            <p class="eyebrow">Run summary</p>
+            <h3>Workflow Status</h3>
+          </div>
+
+          <article class="result-card result-card--wide">
+            <dl class="workflow-details">
+              <div>
+                <dt>Routing decision</dt>
+                <dd id="routing-decision"></dd>
+              </div>
+              <div>
+                <dt>Workflow status</dt>
+                <dd id="workflow-status"></dd>
+              </div>
+              <div>
+                <dt>Reason</dt>
+                <dd id="workflow-reason"></dd>
+              </div>
+            </dl>
+            <section class="result-subsection workflow-errors">
+              <h4>Workflow Messages</h4>
+              <div class="result-content" id="workflow-errors"></div>
+            </section>
+          </article>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <span>AI Career Intelligence</span>
+        <span>Developer preview</span>
+      </footer>
+    </main>
+  </body>
+</html>
